@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #050505; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #1a1a1a; padding: 40px; border-radius: 15px; border: 1px solid #333; text-align: center; }
+        h1 { color: #3b82f6; }
+        .btn { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>স্বাগতম!</h1>
+        <h2 id="userNameText">ইউজার</h2>
+        <p>আপনি সফলভাবে আপনার ড্যাশবোর্ডে প্রবেশ করেছেন।</p>
+        <button class="btn" onclick="logout()">লগ আউট</button>
+    </div>
+    <script>
+        // ইউআরএল থেকে নাম সংগ্রহ করা
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name') || 'ইউজার';
+        document.getElementById('userNameText').innerText = name;
+
+        function logout() {
+            window.location.href = "/";
+        }
+    </script>
+</body>
+</html>
